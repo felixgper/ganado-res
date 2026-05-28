@@ -1,0 +1,140 @@
+:root {
+  --bg: #f4efe6;
+  --ink: #2d2219;
+  --accent: #1f6b3a;
+  --accent-strong: #2f8f4f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Instrument Sans", sans-serif;
+  background: linear-gradient(145deg, #ede4d5, #f8f3eb);
+}
+
+/* LAYOUT */
+.page-shell {
+  width: min(1440px, calc(100% - 32px));
+  margin: 24px auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 24px;
+}
+
+/* HERO */
+.hero-panel {
+  padding: 50px;
+  border-radius: 28px;
+  color: white;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  background:
+    linear-gradient(rgba(10, 30, 10, 0.85), rgba(10, 30, 10, 0.92)),
+    url("/static/images/res-hero.jpg");
+
+  background-size: cover;
+  background-position: center;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  color: #a8ffb5;
+}
+
+.hero-panel h1 {
+  font-family: "League Spartan", sans-serif;
+  font-size: clamp(3.5rem, 6vw, 5.5rem);
+  line-height: 0.95;
+  margin: 0 0 20px;
+}
+
+.hero-copy {
+  font-size: 18px;
+  max-width: 500px;
+  opacity: 0.9;
+}
+
+.hero-metrics {
+  margin-top: 30px;
+  display: grid;
+  gap: 12px;
+}
+
+.hero-metrics article {
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.08);
+}
+
+.hero-metrics span {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.hero-metrics strong {
+  display: block;
+  font-size: 18px;
+}
+
+/* APP PANEL */
+.app-panel {
+  display: flex;
+}
+
+.card {
+  width: 100%;
+  padding: 30px;
+  border-radius: 28px;
+  background: white;
+}
+
+/* FORM */
+.form-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field span {
+  font-weight: 600;
+}
+
+.field input,
+.field select {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+}
+
+/* BUTTON */
+.primary-button {
+  margin-top: 10px;
+  padding: 16px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .page-shell {
+    grid-template-columns: 1fr;
+  }
+}

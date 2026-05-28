@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CATALOGO · {{ .StateES }}</title>
+    <link rel="stylesheet" href="/static/theme.css?v=gestion-reses-14" />
+  </head>
+  <body>
+    <main class="shell shell-wide shell-catalog">
+      <section class="hero hero-detail catalog-hero">
+        <div class="hero-copy hero-copy-center">
+          <a class="back-link back-link-button" href="/calculadora?estado={{ .State }}&mercado={{ .Market }}">VOLVER</a>
+          <p class="eyebrow">CATALOGO DE CORTES</p>
+          <h1>MAPA COMERCIAL DE CORTES {{ .StateES }}</h1>
+          <p class="lede">REVISA PARTICIPACION, VALOR COMERCIAL Y EQUIVALENCIAS DEL MERCADO {{ .MarketLabel }} SIN SALIR DEL FLUJO PRINCIPAL.</p>
+          <div class="hero-badges">
+            {{ range .MarketOptions }}
+            <a class="market-pill {{ if eq $.Market . }}market-pill-active{{ end }}" href="/catalogo?estado={{ $.State }}&mercado={{ . }}">{{ marketLabel . }}</a>
+            {{ end }}
+          </div>
+        </div>
+        <div class="catalog-hero-visual">
+          {{ if eq .State "viva" }}
+          <img src="/static/images/selection-live-cattle.jpg" alt="RES VIVA PARA CATALOGO DE CORTES" loading="eager" decoding="async" />
+          {{ else }}
+          <img src="/static/images/selection-half-carcass.jpg" alt="MEDIA RES COLGADA PARA CATALOGO DE CORTES" loading="eager" decoding="async" />
+          {{ end }}
+        </div>
+      </section>
+
+      <section class="step-panel catalog-cuts-panel">
+        <div class="cut-grid">
+          {{ range .Cuts }}
+          <article class="cut-card">
+            <div class="cut-card-head">
+              <div class="cut-title-wrap">
+                <img class="cut-thumb" src="{{ cutImage .Name }}" alt="REFERENCIA VISUAL DE {{ .Name }}" loading="lazy" />
+                <div>
+                  <p class="mini-tag">PARTICIPACION</p>
+                  <h3>{{ .Name }}</h3>
+                </div>
+              </div>
+              <strong>{{ percent (mul100 .Ratio) }}</strong>
+            </div>
+            <p>{{ .Description }}</p>
+            <div class="market-list">
+              <div class="market-item market-item-strong">
+                <span>{{ $.MarketLabel }}</span>
+                <p>{{ cutName . $.Market }}</p>
+              </div>
+            </div>
+          </article>
+          {{ end }}
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plataforma Ganado de Res</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <div class="page-shell">
+      
+      <!-- HERO -->
+      <aside class="hero-panel">
+        <div>
+          <p class="eyebrow">GESTIÓN GANADERA</p>
+
+          <h1>MAXIMIZA LA RENTABILIDAD DE TU GANADO DE RES</h1>
+
+          <p class="hero-copy">
+            Calcula con precisión la merma, los cortes comerciales y la utilidad
+            real de cada animal. Toma decisiones con datos y mejora tu margen.
+          </p>
+        </div>
+
+        <div class="hero-metrics">
+          <article>
+            <span>ENGORDE</span>
+            <strong>MAYOR INVERSIÓN</strong>
+          </article>
+          <article>
+            <span>VIAJERO</span>
+            <strong>MENOR COSTO</strong>
+          </article>
+          <article>
+            <span>RESULTADO</span>
+            <strong>UTILIDAD REAL</strong>
+          </article>
+        </div>
+      </aside>
+
+      <!-- APP -->
+      <main class="app-panel">
+        <section id="formView" class="card active">
+          <div class="card-header">
+            <p class="section-tag">INGRESO</p>
+            <h2>DATOS DEL GANADO</h2>
+            <p>
+              Define el tipo de compra, peso y costos para calcular el rendimiento.
+            </p>
+          </div>
+
+          <form id="cattleForm" class="form-grid">
+            <label class="field">
+              <span>ESTADO DEL GANADO</span>
+              <select id="entryType" required>
+                <option value="">Seleccionar</option>
+                <option value="vivo">Ganado vivo</option>
+                <option value="muerto">Ganado muerto</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>CATEGORÍA</span>
+              <select id="liveSubtype">
+                <option value="">Seleccionar</option>
+                <option value="engorde">Engorde</option>
+                <option value="viajero">Viajero</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>PESO (KG)</span>
+              <input id="weight" type="number" required />
+            </label>
+
+            <label class="field">
+              <span>PRECIO COMPRA</span>
+              <input id="pricePerKg" type="number" required />
+            </label>
+
+            <label class="field">
+              <span>PRECIO VENTA</span>
+              <input id="salePricePerKg" type="number" value="8.2" required />
+            </label>
+
+            <label class="field">
+              <span>COSTO OPERATIVO</span>
+              <input id="operatingCost" type="number" value="180" required />
+            </label>
+
+            <button class="primary-button" type="submit">
+              CALCULAR RENTABILIDAD
+            </button>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

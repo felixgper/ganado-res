@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Historial</title>
+</head>
+<body>
+
+<h1>Historial de cálculos</h1>
+
+<table border="1">
+<tr>
+    <th>ID</th>
+    <th>Tipo</th>
+    <th>Compra</th>
+    <th>Utilidad</th>
+    <th>Fecha</th>
+</tr>
+
+{{range .}}
+<tr>
+    <td>{{.ID}}</td>
+    <td>{{.Tipo}}</td>
+    <td>{{.PrecioCompra}}</td>
+    <td>{{.Utilidad}}</td>
+    <td>{{.CreatedAt}}</td>
+</tr>
+{{end}}
+
+</table>
+
+</body>
+</html>

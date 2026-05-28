@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ .StateES }} · CALCULADORA</title>
+    <link rel="stylesheet" href="/static/theme.css?v=gestion-reses-14" />
+  </head>
+  <body>
+    <main class="shell shell-wide shell-calculator">
+      <section class="hero hero-detail calculator-hero">
+        <div class="hero-copy hero-copy-center">
+          <a class="back-link back-link-button" href="/seleccion">VOLVER</a>
+          <p class="eyebrow">PASO 2</p>
+          <h1 class="hero-title-state">{{ .StateES }}</h1>
+          <p class="lede">{{ .StateNarrative }}</p>
+          <div class="hero-actions-inline">
+            <a class="primary-link" href="/catalogo?estado={{ .State }}&mercado={{ .Market }}" target="_blank" rel="noopener noreferrer">VER CATALOGO DE CORTES</a>
+          </div>
+        </div>
+        <div class="calculator-hero-visual">
+          {{ if eq .State "viva" }}
+          <img src="/static/images/selection-live-cattle.jpg" alt="RES VIVA PARA ANALISIS DE COMPRA" loading="eager" decoding="async" />
+          {{ else }}
+          <img src="/static/images/selection-half-carcass.jpg" alt="MEDIA RES COLGADA PARA ANALISIS DE COMPRA" loading="eager" decoding="async" />
+          {{ end }}
+        </div>
+      </section>
+
+      {{ if .Error }}
+      <section class="error-banner">{{ .Error }}</section>
+      {{ end }}
+
+      <section class="step-panel">
+        <div class="section-head section-head-center">
+          <p class="eyebrow">PASO 3</p>
+          <h2>CONFIGURA LA COMPRA</h2>
+          <p>SELECCIONA EL SUBTIPO Y COMPLETA LOS VALORES DE LA OPERACION.</p>
+        </div>
+
+        <div class="profile-grid">
+          {{ range .Profiles }}
+          <article class="profile-card {{ if eq .Subtype "engorde" }}accent-yellow{{ else }}accent-cyan{{ end }}">
+            <p class="mini-tag">{{ titleSubtype .Subtype }}</p>
+            <h3>{{ .Label }}</h3>
+            <p>{{ .Description }}</p>
+            <ul class="profile-list">
+              <li>Precio sugerido por kg: {{ money .SuggestedBuyPrice }}</li>
+              <li>Salida en cortes: {{ percent (mul100 .CutsYield) }}</li>
+            </ul>
+          </article>
+          {{ end }}
+        </div>
+
+        <form class="data-form" action="/calcular" method="post">
+          <input type="hidden" name="estado" value="{{ .State }}" />
+
+          <label class="field">
+            <span>SUBTIPO</span>
+            <select name="subtipo" required>
+              <option value="">SELECCIONA</option>
+              {{ range .Profiles }}
+              <option value="{{ .Subtype }}">{{ titleSubtype .Subtype }}</option>
+              {{ end }}
+            </select>
+          </label>
+
+          <label class="field">
+            <span>MERCADO DE REFERENCIA PARA LEER CORTES</span>
+            <select name="mercado" required>
+              {{ range .MarketOptions }}
+              <option value="{{ . }}" {{ if eq $.Market . }}selected{{ end }}>{{ marketLabel . }}</option>
+              {{ end }}
+            </select>
+          </label>
+
+          <label class="field">
+            <span>CANTIDAD DE RESES</span>
+            <input name="cantidad" type="number" min="1" step="1" value="1" required />
+          </label>
+
+          <label class="field">
+            <span>PESO POR RES EN KG</span>
+            <input name="peso" type="number" min="1" step="0.01" placeholder="Ej. 420" required />
+          </label>
+
+          <label class="field">
+            <span>PRECIO DE COMPRA POR KG</span>
+            <input name="precio_compra" type="number" min="0.01" step="0.01" placeholder="Ej. 8.40" required />
+          </label>
+
+          <label class="field">
+            <span>PRECIO BASE DE VENTA POR KG DE CARNE</span>
+            <input name="precio_venta" type="number" min="0.01" step="0.01" value="16.80" required />
+          </label>
+
+          <label class="field">
+            <span>COSTO OPERATIVO TOTAL</span>
+            <input name="costo_operativo" type="number" min="0.01" step="0.01" value="280.00" required />
+          </label>
+
+          <div class="inline-note">
+            LA APP REPARTE AUTOMATICAMENTE EL PESO ENTRE CORTES Y SUBPRODUCTOS SEGUN EL PERFIL ELEGIDO.
+          </div>
+
+          <button class="primary-button" type="submit">CALCULAR RESULTADOS</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

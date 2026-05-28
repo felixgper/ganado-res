@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resultado · {{ .Result.Profile.Label }}</title>
+    <link rel="stylesheet" href="/static/theme.css?v=gestion-reses-15" />
+  </head>
+  <body>
+    <main class="shell shell-wide result-page">
+      <section class="hero hero-result hero-dashboard">
+        <div class="hero-copy hero-copy-center">
+          <a class="back-link back-link-button" href="/calculadora?estado={{ .Result.Profile.State }}&mercado={{ .Result.Market }}">VOLVER</a>
+          <p class="eyebrow">DASHBOARD DE RESULTADO</p>
+          <h1>{{ .Result.Profile.Label }}</h1>
+          <p class="lede">
+            Aqui ves el control completo de compra, salida valorizada, merma, margen
+            y rendimiento de cortes para tomar decisiones mas rapidas.
+          </p>
+          <div class="hero-badges">
+            <span>{{ .Result.Profile.State | titleState }}</span>
+            <span>{{ .Result.Profile.Subtype | titleSubtype }}</span>
+            <span>{{ .Result.MarketLabel }}</span>
+            <span>{{ .Result.AnimalCount }} reses</span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="primary-link" href="{{ .Result.ExportURL }}" download="ganado-{{ .Result.Profile.State }}-{{ .Result.Profile.Subtype }}.xls">EXPORTAR A EXCEL</a>
+          <span class="stamp">GENERADO: {{ .Result.GeneratedAt }}</span>
+        </div>
+      </section>
+
+      <section class="metrics-grid">
+        <article class="metric-card metric-kpi">
+          <span>Peso total de entrada</span>
+          <strong>{{ kg (mulWeight .Result.InputWeightKg .Result.AnimalCount) }}</strong>
+        </article>
+        <article class="metric-card metric-kpi">
+          <span>Inventario de salida</span>
+          <strong>{{ kg .Result.InventoryOutputKg }}</strong>
+        </article>
+        <article class="metric-card metric-kpi">
+          <span>Ingreso estimado</span>
+          <strong>{{ money .Result.EstimatedRevenue }}</strong>
+        </article>
+        <article class="metric-card metric-kpi {{ if lt .Result.Profit 0.0 }}negative{{ else }}positive{{ end }}">
+          <span>Utilidad proyectada</span>
+          <strong>{{ money .Result.Profit }}</strong>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel panel-spotlight">
+          <div class="section-head">
+            <p class="eyebrow">Pulso del negocio</p>
+            <h2>Lectura rapida de la operacion</h2>
+          </div>
+
+          <div class="status-strip">
+            <div class="status-card {{ if lt .Result.Profit 0.0 }}status-bad{{ else }}status-good{{ end }}">
+              <span>Estado</span>
+              <strong>{{ if lt .Result.Profit 0.0 }}Operacion en riesgo{{ else }}Operacion rentable{{ end }}</strong>
+            </div>
+            <div class="status-card">
+              <span>Margen actual</span>
+              <strong>{{ percent .Result.MarginPercent }}</strong>
+            </div>
+            <div class="status-card">
+              <span>Merma actual</span>
+              <strong>{{ percent .Result.LossPercent }}</strong>
+            </div>
+          </div>
+
+          <div class="mini-metrics">
+            <div>
+              <span>Cantidad de reses</span>
+              <strong>{{ .Result.AnimalCount }}</strong>
+            </div>
+            <div>
+              <span>Compra total</span>
+              <strong>{{ money .Result.PurchaseAmount }}</strong>
+            </div>
+            <div>
+              <span>Costo operativo</span>
+              <strong>{{ money .Result.OperatingCost }}</strong>
+            </div>
+            <div>
+              <span>Peso de cortes</span>
+              <strong>{{ kg .Result.TotalCutsWeightKg }}</strong>
+            </div>
+            <div>
+              <span>Subproductos</span>
+              <strong>{{ kg .Result.TotalByproductKg }}</strong>
+            </div>
+            <div>
+              <span>Merma</span>
+              <strong>{{ kg .Result.TotalWasteKg }}</strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="section-head">
+            <p class="eyebrow">Rendimiento</p>
+            <h2>Salida general valorizada</h2>
+          </div>
+
+          <div class="dashboard-stack">
+            <div class="split-bar">
+              <span>Cortes</span>
+              <div class="bar-track"><div class="bar-fill fill-cuts" style="width: {{ printf "%.2f" (mul100 .Result.Profile.CutsYield) }}%"></div></div>
+              <strong>{{ percent (mul100 .Result.Profile.CutsYield) }}</strong>
+            </div>
+            <div class="split-bar">
+              <span>Subproductos</span>
+              <div class="bar-track"><div class="bar-fill fill-subproducts" style="width: {{ printf "%.2f" (safePercent .Result.TotalByproductKg (mulWeight .Result.InputWeightKg .Result.AnimalCount)) }}%"></div></div>
+              <strong>{{ percent (safePercent .Result.TotalByproductKg (mulWeight .Result.InputWeightKg .Result.AnimalCount)) }}</strong>
+            </div>
+            <div class="split-bar">
+              <span>Merma</span>
+              <div class="bar-track"><div class="bar-fill fill-waste" style="width: {{ printf "%.2f" .Result.LossPercent }}%"></div></div>
+              <strong>{{ percent .Result.LossPercent }}</strong>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="result-layout">
+        <article class="panel">
+          <div class="section-head">
+            <p class="eyebrow">Resumen financiero</p>
+            <h2>Control general</h2>
+          </div>
+
+          <div class="finance-list">
+            <div>
+              <span>Compra total</span>
+              <strong>{{ money .Result.PurchaseAmount }}</strong>
+            </div>
+            <div>
+              <span>Costo operativo</span>
+              <strong>{{ money .Result.OperatingCost }}</strong>
+            </div>
+            <div>
+              <span>Ingreso estimado</span>
+              <strong>{{ money .Result.EstimatedRevenue }}</strong>
+            </div>
+            <div>
+              <span>Utilidad</span>
+              <strong>{{ money .Result.Profit }}</strong>
+            </div>
+            <div>
+              <span>Margen</span>
+              <strong>{{ percent .Result.MarginPercent }}</strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="section-head">
+            <p class="eyebrow">Salida sistematica</p>
+            <h2>Componentes de la res</h2>
+          </div>
+
+          <table class="table-vertical">
+            <thead>
+              <tr>
+                <th>Componente</th>
+                <th>%</th>
+                <th>Kg</th>
+                <th>Precio/kg</th>
+                <th>Importe</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{ range .Result.Components }}
+              <tr>
+                <td>{{ .Name }}</td>
+                <td>{{ percent (mul100 .Ratio) }}</td>
+                <td>{{ kg .WeightKg }}</td>
+                <td>{{ money .UnitPrice }}</td>
+                <td>{{ money .Amount }}</td>
+              </tr>
+              {{ end }}
+            </tbody>
+          </table>
+        </article>
+      </section>
+
+      <section class="panel panel-full">
+        <div class="section-head">
+          <p class="eyebrow">Dashboard de cortes</p>
+          <h2>Participacion por zona comercial</h2>
+        </div>
+
+        <div class="dashboard-stack">
+          {{ range .Result.Cuts }}
+          <div class="split-bar split-bar-card">
+            <span>{{ .GroupName }}</span>
+            <div class="bar-track"><div class="bar-fill fill-cuts" style="width: {{ printf "%.2f" (mul100 .Ratio) }}%"></div></div>
+            <strong>{{ percent (mul100 .Ratio) }}</strong>
+          </div>
+          {{ end }}
+        </div>
+        <div class="hero-actions-inline section-cta">
+          <a class="primary-link primary-link-lg" href="{{ .Result.DetailURL }}" target="_blank" rel="noopener noreferrer">ABRIR DETALLE VALORADO</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ELIGE LA COMPRA REALIZADA</title>
+    <link rel="stylesheet" href="/static/theme.css?v=gestion-reses-12" />
+  </head>
+  <body>
+    <main class="shell shell-wide shell-selection">
+      <section class="hero hero-detail">
+        <div class="hero-copy hero-copy-center">
+          <a class="back-link back-link-button" href="/">VOLVER</a>
+          <p class="eyebrow">PASO 1</p>
+          <h1>ELIGE COMO ENTRA TU NEGOCIO</h1>
+          <p class="lede">
+            DEFINE SI VAS A COMPRAR RES VIVA O MEDIA RES. CADA CAMINO TE LLEVA A
+            UNA LECTURA COMERCIAL DISTINTA PARA MEDIR COSTO, RENDIMIENTO Y MARGEN.
+          </p>
+        </div>
+        <div class="hero-sales-panel hero-sales-panel-compact">
+          <p class="stamp">DECISION DE ENTRADA</p>
+          <h2>EL MARGEN SE DEFINE ANTES DE COMPRAR</h2>
+          <p>ESCOGE EL ESCENARIO CORRECTO Y ANALIZA CON DATOS ANTES DE NEGOCIAR.</p>
+        </div>
+      </section>
+
+      <section class="step-panel selection-options-panel">
+        <div class="option-grid">
+          {{ range .Options }}
+          <article class="option-card option-card-immersive {{ if eq .State "viva" }}option-red{{ else }}option-blue{{ end }}">
+            <p class="mini-tag">{{ if eq .State "viva" }}CONTROL DESDE EL ORIGEN{{ else }}ENTRADA MAS DIRECTA{{ end }}</p>
+            <h3 class="option-title-xl">{{ .Title }}</h3>
+            <p>{{ .Description }}</p>
+            <img class="option-reference-image selection-option-image" src="{{ .Image }}" alt="{{ .Title }}" loading="lazy" />
+            <div class="option-points">
+              {{ if eq .State "viva" }}
+              <span>MERMA COMPLETA</span>
+              <span>SUBPRODUCTOS</span>
+              <span>MARGEN TOTAL</span>
+              {{ else }}
+              <span>MEDIA RES</span>
+              <span>CORTES DIRECTOS</span>
+              <span>LECTURA RAPIDA</span>
+              {{ end }}
+            </div>
+            <a class="primary-link" href="/calculadora?estado={{ .State }}">CONTINUAR CON {{ .Title }}</a>
+          </article>
+          {{ end }}
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

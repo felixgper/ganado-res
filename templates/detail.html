@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detalle valorizado · {{ .Result.Profile.Label }}</title>
+    <link rel="stylesheet" href="/static/theme.css?v=gestion-reses-15" />
+  </head>
+  <body>
+    <main class="shell shell-wide detail-page">
+      <section class="hero hero-detail detail-valued-hero">
+        <div class="hero-copy hero-copy-center">
+          <a class="back-link back-link-button" href="/calculadora?estado={{ .Result.Profile.State }}&mercado={{ .Result.Market }}">VOLVER</a>
+          <p class="eyebrow">DETALLE VALORIZADO</p>
+          <h1>{{ .Result.Profile.Label }}</h1>
+          <p class="lede">Consulta el detalle valorizado de cortes en una pestaña separada para revisar con mas calma.</p>
+          <div class="hero-badges">
+            <span>{{ .Result.MarketLabel }}</span>
+            <span>{{ .Result.AnimalCount }} reses</span>
+            <span>{{ kg .Result.TotalCutsWeightKg }}</span>
+          </div>
+        </div>
+        <div class="detail-hero-image">
+          <img src="/static/images/selection-half-carcass.jpg" alt="CARNE COLGADA EN CAMARA PARA DETALLE VALORIZADO" loading="eager" decoding="async" />
+        </div>
+      </section>
+
+      <section class="metrics-grid">
+        <article class="metric-card metric-kpi">
+          <span>Peso de cortes</span>
+          <strong>{{ kg .Result.TotalCutsWeightKg }}</strong>
+        </article>
+        <article class="metric-card metric-kpi">
+          <span>Ingreso por cortes</span>
+          <strong>{{ money .Result.EstimatedRevenue }}</strong>
+        </article>
+      </section>
+
+      <section class="panel panel-full">
+        <div class="section-head section-head-center">
+          <p class="eyebrow">Cortes comerciales</p>
+          <h2>Detalle valorizado de carne</h2>
+        </div>
+
+        <table class="table-vertical">
+          <thead>
+            <tr>
+              <th>Grupo</th>
+              <th>{{ .Result.MarketLabel }}</th>
+              <th>% sobre carne</th>
+              <th>Kg</th>
+              <th>Precio/kg</th>
+              <th>Importe</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{ range .Result.Cuts }}
+            <tr>
+              <td>{{ .GroupName }}</td>
+              <td>{{ .Name }}</td>
+              <td>{{ percent (mul100 .Ratio) }}</td>
+              <td>{{ kg .WeightKg }}</td>
+              <td>{{ money .UnitPrice }}</td>
+              <td>{{ money .Amount }}</td>
+            </tr>
+            {{ end }}
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>
